@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>About and Methodology</h2>
+
+<h3>Project</h3>
+<p>{{ project_title }} (Topic ID {{ topic_id }}, Autonomous Systems and Robotics).
+This web application continues the Flask application from Laboratory Activity 10.
+It keeps the user model, validated forms, password hashing and login protection, and adds
+the research pipeline, the dashboard, and the animated Sign In, Sign Up and Sign Out pages.</p>
+
+<h3>Dataset</h3>
+<p>"Self Driving Car" by Aslan Ahmedov on Kaggle. The data was recorded in the Udacity car simulator,
+so it is <strong>simulated data from a simulator, not measurements from a real vehicle</strong>.
+License: [Kaggle lists the license as "Other (specified in description)". No specific license terms were found in the dataset description or in the source repository (github.com/asikpalysik/self-driving-car), so the data is used here for academic purposes only, with credit to the author, and it is not redistributed with this project.].<br>
+Variables used: steering angle (0 = straight, negative = left, positive = right),
+speed (unit not stated by the dataset), and a timestamp taken from the image file names.</p>
+
+<h3>Processing steps</h3>
+<ol>
+    <li><strong>Load:</strong> read the driving log and check that it is not empty.</li>
+    <li><strong>Standardize:</strong> convert steering and speed to numbers, build the timestamp, and count conversion failures.</li>
+    <li><strong>Filter:</strong> keep only the part of the drive from 20 s to 220 s, which removes the start-up period.</li>
+    <li><strong>Clean:</strong> drop missing values and duplicates, and remove invalid rows (negative speed or steering outside -1 to 1).</li>
+    <li><strong>Analyze:</strong> compute statistics with NumPy and compare left turns with right turns.</li>
+    <li><strong>Visualize:</strong> make 3 static graphs and 2 animations from the same cleaned data.</li>
+    <li><strong>Present and export:</strong> show the results in protected pages and save them in the outputs folder.</li>
+</ol>
+
+<h3>Calculation conventions</h3>
+<p>Variance and standard deviation treat the data as a sample (ddof = 1). Skewness uses the pandas definition.
+Outliers are flagged with the IQR rule (below Q1 - 1.5 IQR or above Q3 + 1.5 IQR) and are not removed.
+Correlation is the Pearson coefficient, which measures linear association only.</p>
+
+<h3>Application features</h3>
+<p>Account sign up with password hashing, sign in, sign out (POST with CSRF protection),
+a protected dashboard, a Run Analysis button that regenerates every result, and protected access to all graphs and animations.</p>
+
+<h3>Limitations</h3>
+<ul>
+    <li>The data comes from a simulator, so the findings may not apply to real driving.</li>
+    <li>It is one short drive of about four minutes, so differences between groups describe this session only.</li>
+    <li>The speed unit is not stated by the dataset.</li>
+    <li>The right-turn group is much smaller than the left-turn group.</li>
+    <li>Association does not show cause and effect, and a flagged outlier is not automatically an error.</li>
+</ul>
+
+<h3>Relationship to the research paper</h3>
+<p>The IEEE paper reports the same filtered subset, the same definitions, and the same numbers as the dashboard.</p>
+{% endblock %}

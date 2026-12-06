@@ -1,0 +1,18 @@
+{
+  "raw_rows": 1795,
+  "conversion_failures": {
+    "steering": 0,
+    "speed": 0,
+    "time": 0
+  },
+  "filter_start_s": 20,
+  "filter_end_s": 220,
+  "rows_after_filter": 1513,
+  "rows_before_cleaning": 1513,
+  "rows_after_dropping_missing": 1513,
+  "rows_after_dropping_duplicates": 1513,
+  "invalid_rows_removed": 0,
+  "final_rows": 1513,
+  "processing_time_s": 1.922,
+  "last_run": "2026-12-06 19:23:17"
+}

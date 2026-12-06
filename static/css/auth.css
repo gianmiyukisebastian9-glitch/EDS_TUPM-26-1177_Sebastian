@@ -1,0 +1,51 @@
+.flash { padding: .6rem 1rem; border-radius: 6px; margin: .5rem 0; }
+.flash-error { background: #fdecea; color: #b3261e; }
+.flash-success { background: #e6f4ea; color: #1e6b34; }
+
+.logout-form { display: inline; }
+.nav-btn { background: none; border: none; color: #f97316; font: inherit; cursor: pointer; padding: 0; }
+
+.auth-page {
+    position: relative; overflow: hidden; min-height: 70vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 2rem 1rem; background: linear-gradient(#0b1d2e, #16324a);
+}
+.road {
+    position: absolute; top: 0; bottom: 0; left: 50%; width: 180px;
+    transform: translateX(-50%); background: #2b2f36;
+    border-left: 6px solid #fff; border-right: 6px solid #fff;
+}
+.road::before {
+    content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 6px;
+    transform: translateX(-50%);
+    background: linear-gradient(to bottom, #f5c542 50%, transparent 50%);
+    background-size: 6px 60px;
+    animation: roadmove .8s linear infinite;
+}
+@keyframes roadmove { from { background-position: 0 0; } to { background-position: 0 60px; } }
+
+.auth-card {
+    position: relative; z-index: 1; width: min(420px, 100%);
+    background: rgba(255, 255, 255, .96); color: #14202b;
+    padding: 1.5rem; border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .4);
+    animation: rise .8s ease-out both;
+}
+.auth-card.centered { text-align: center; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+.wheel { display: block; margin: 0 auto .5rem; animation: steer 5s ease-in-out infinite; }
+@keyframes steer { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-35deg); } 75% { transform: rotate(30deg); } }
+.wheel.settle { animation: settle 1.6s ease-out forwards; }
+@keyframes settle { from { transform: rotate(-70deg); } to { transform: rotate(0); } }
+
+.tick { font-size: 2.5rem; color: #1e6b34; animation: pop .6s ease-out 1.2s both; }
+@keyframes pop { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: scale(1); } }
+
+.auth-card .field { width: 100%; padding: .6rem; margin: .25rem 0 .75rem; border: 1px solid #9aa7b4; border-radius: 6px; box-sizing: border-box; }
+.auth-card .btn { width: 100%; padding: .7rem; background: #1f6feb; color: #fff; border: 0; border-radius: 6px; cursor: pointer; font-size: 1rem; }
+.field-error { color: #b3261e; font-size: .85rem; margin: -.5rem 0 .6rem; }
+
+@media (prefers-reduced-motion: reduce) {
+    .road::before, .wheel, .auth-card, .tick { animation: none; }
+}
